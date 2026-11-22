@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Regenerate the stale 2021 package-lock.json from package.json, which locks only validator 13.15.35 and drops about 230 unused packages flagged by Dependabot
 - Upgrade gson from 2.6.2 to 2.15.0 in the Java integration tests (CVE-2022-25647)
 - Upgrade yard from 0.9.20 to 0.9.45 in the Ruby integration tests (CVE-2024-27285, CVE-2026-41493, CVE-2026-49342)
+- Generate only the Java, JavaScript, Python and Ruby clients in CI and the Generate API Clients workflow
+
+### Removed
+- Remove the 177 other generated clients, which were not published and carried most of the Dependabot alerts
+- Remove the stale 2021 Gemfile.lock from the generated Ruby client, which OpenAPI Generator does not produce and `make clean` deletes
 
 ## 4.1.0 - 2026-11-02
 ### Added
