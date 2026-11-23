@@ -18,8 +18,10 @@ jobs:
       - uses: cliffano/command-docker-action@v2.0.0
         with:
           # Only the Java, JavaScript, Python and Ruby clients are kept. GENERATORS_ALL is
-          # set here because the Makefile is managed by Swaggy C and overwritten on update
-          command: 'make deps init-spec generate GENERATORS_ALL="java javascript python ruby"'
+          # set here because the Makefile is managed by Swaggy C and overwritten on update.
+          # The list is single-quoted because command-docker-action wraps the command in
+          # double quotes, which would split a double-quoted list
+          command: "make deps init-spec generate GENERATORS_ALL='java javascript python ruby'"
           image: cliffano/studio
           shell: bash
           # based on https://github.com/cliffano/packer-studio/blob/main/provisioners/shell/info-post.sh#L5
