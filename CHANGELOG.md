@@ -5,10 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
+
 ### Added
 - Add CodeQL code scanning workflow and README badge
+
+### Fixed
+- Fix CI for Dependabot pull requests, which get no Actions secrets: check out with the workflow's read-only GITHUB_TOKEN instead of a secret token, and skip publishing gh-pages
+
 ### Changed
-- Upgrade aem-platform-buildenv to 6.5.0, which has RTK 4.4.0
+- Speed up CI: skip CI for release tags, same-repo pull requests and version bump commits, cancel superseded branch runs, and add job timeouts
+- Make the GitHub Actions workflows' GITHUB_TOKEN read-only
+- Upgrade aem-platform-buildenv to 6.7.0, which has RTK 4.4.0
 - Use the RTK xml resource type for the pom.xml version
 - Upgrade release-action to 2.2.0
 
