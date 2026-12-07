@@ -1,6 +1,6 @@
 {
   "name": "swagger-aem-deps",
   "dependencies": {
-    "validator": "^13.15.26"
+    "validator": "^13.15.35"
   }
 }
