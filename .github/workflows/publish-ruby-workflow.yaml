@@ -18,7 +18,7 @@ jobs:
           set-safe-directory: ${{ github.workspace }}
           ref: main
       - uses: rubygems/configure-rubygems-credentials@v2.1.0
-      - uses: iamsauravsharma/create-dotenv@v2.0.1
+      - uses: iamsauravsharma/create-dotenv@v4.0.0
         with:
           file-path: /tmp/.env
         env:
