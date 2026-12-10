@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: cliffano/release-action@v2.2.0
+      - uses: cliffano/release-action@6db499e00d0f1cdd2cbe691c4a28b7a6a250220a  # v2.2.0
         with:
           release_type: 'major'
           github_token: ${{ secrets.SHINEOPENSOURCE_GITHUB_TOKEN }}

@@ -1,9 +1,11 @@
 ---
 name: CI
 on:
-  # Branches only: release tags are already built by the publish workflows
+  # main only: PRs are built by the pull_request run, so each PR reports a
+  # single build check, and release tags are already built by the publish
+  # workflows
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -15,25 +17,22 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
-    # Same-repo PRs are already built by the push run on their branch, so only
-    # run for PRs from forks. Also skip the release's "Bump up to next
-    # pre-release version" commit, which only changes version strings
+    # Skip the release's "Bump up to next pre-release version" commit, which
+    # only changes version strings
     if: >-
-      (github.event_name != 'pull_request' ||
-       github.event.pull_request.head.repo.full_name != github.repository) &&
       !startsWith(github.event.head_commit.message || '',
                   'Bump up to next pre-release version')
     # Fail a hung build instead of running to GitHub's 6 hour default
     timeout-minutes: 30
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: iamsauravsharma/create-dotenv@v2.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: iamsauravsharma/create-dotenv@18b2362db24ff1016179b5fefc8e38dbe77b41a5  # v2.0.1
         with:
           file-path: '/tmp/.env'
         env:
           GITHUB_ACTIONS: ${{ env.GITHUB_ACTIONS }}
-      - uses: cliffano/command-docker-action@v2.0.0
+      - uses: cliffano/command-docker-action@d3ed91620ea286d458f865d8c2a10e4e2812b253  # v2.0.0
         with:
           # Only the Java, JavaScript, Python and Ruby clients are kept. GENERATORS_ALL is
           # set here because the Makefile is managed by Swaggy C and overwritten on update.
@@ -48,7 +47,7 @@ jobs:
           env_file: '/tmp/.env'
       # Dependabot can't push to gh-pages, as it gets no Actions secrets
       - if: github.actor != 'dependabot[bot]'
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453  # v4.1.0
         with:
           github_token: ${{ secrets.SHINEOPENSOURCE_GITHUB_TOKEN }}
           publish_dir: stage/gh-pages

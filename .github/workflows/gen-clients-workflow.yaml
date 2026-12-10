@@ -7,15 +7,15 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           token: ${{ secrets.SHINEOPENSOURCE_GITHUB_TOKEN }}
-      - uses: iamsauravsharma/create-dotenv@v2.0.1
+      - uses: iamsauravsharma/create-dotenv@18b2362db24ff1016179b5fefc8e38dbe77b41a5  # v2.0.1
         with:
           file-path: '/tmp/.env'
         env:
           GITHUB_ACTIONS: ${{ env.GITHUB_ACTIONS }}
-      - uses: cliffano/command-docker-action@v2.0.0
+      - uses: cliffano/command-docker-action@d3ed91620ea286d458f865d8c2a10e4e2812b253  # v2.0.0
         with:
           # Only the Java, JavaScript, Python and Ruby clients are kept. GENERATORS_ALL is
           # set here because the Makefile is managed by Swaggy C and overwritten on update.
@@ -28,7 +28,7 @@ jobs:
           # TODO: replace /root with studio-user's home when available
           extra_path: '/root/.cargo/bin:/root/.local/bin:/root/go/bin:/opt/poetry-venv/bin:/opt/poetry/bin:/usr/local/go/bin:/usr/local/maven/bin:/usr/local/node/bin:/usr/local/openjdk-jdk/bin'
           env_file: '/tmp/.env'
-      - uses: cliffano/save-changes-action@v2.0.0
+      - uses: cliffano/save-changes-action@422c9bac1b95ead2b5739382d7f6d18bc53aefa3  # v2.0.0
         with:
           github_token: ${{ secrets.SHINEOPENSOURCE_GITHUB_TOKEN }}
           message: 'Generate all API clients'
