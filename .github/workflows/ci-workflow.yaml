@@ -26,13 +26,13 @@ jobs:
     timeout-minutes: 30
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: iamsauravsharma/create-dotenv@v2.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: iamsauravsharma/create-dotenv@18b2362db24ff1016179b5fefc8e38dbe77b41a5  # v2.0.1
         with:
           file-path: '/tmp/.env'
         env:
           GITHUB_ACTIONS: ${{ env.GITHUB_ACTIONS }}
-      - uses: cliffano/command-docker-action@v2.0.0
+      - uses: cliffano/command-docker-action@d3ed91620ea286d458f865d8c2a10e4e2812b253  # v2.0.0
         with:
           # Only the Java, JavaScript, Python and Ruby clients are kept. GENERATORS_ALL is
           # set here because the Makefile is managed by Swaggy C and overwritten on update.
@@ -47,7 +47,7 @@ jobs:
           env_file: '/tmp/.env'
       # Dependabot can't push to gh-pages, as it gets no Actions secrets
       - if: github.actor != 'dependabot[bot]'
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453  # v4.1.0
         with:
           github_token: ${{ secrets.SHINEOPENSOURCE_GITHUB_TOKEN }}
           publish_dir: stage/gh-pages

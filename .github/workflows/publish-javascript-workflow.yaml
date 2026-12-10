@@ -13,16 +13,16 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           set-safe-directory: ${{ github.workspace }}
           ref: main
-      - uses: iamsauravsharma/create-dotenv@v2.0.1
+      - uses: iamsauravsharma/create-dotenv@18b2362db24ff1016179b5fefc8e38dbe77b41a5  # v2.0.1
         with:
           file-path: /tmp/.env
         env:
           GITHUB_ACTIONS: ${{ env.GITHUB_ACTIONS }}
-      - uses: cliffano/command-docker-action@v2.1.0
+      - uses: cliffano/command-docker-action@194294ed087cfba252256c91601c85cb43c9db45  # v2.1.0
         with:
           image: cliffano/studio:3.8.0
           shell: bash
