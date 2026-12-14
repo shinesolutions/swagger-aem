@@ -5,9 +5,11 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
     steps:
-      - uses: cliffano/release-action@6db499e00d0f1cdd2cbe691c4a28b7a6a250220a  # v2.2.0
+      - uses: cliffano/release-action@9d5f00f28fb1de18207654d57594ae1f543caa27  # v2.3.0
         with:
           release_type: 'patch'
+          release_branch: 'release/${{ github.run_id }}'
+          create_pull_request: 'true'
           github_token: ${{ secrets.SHINEOPENSOURCE_GITHUB_TOKEN }}
