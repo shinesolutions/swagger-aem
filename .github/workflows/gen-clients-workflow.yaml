@@ -15,7 +15,7 @@ jobs:
           file-path: '/tmp/.env'
         env:
           GITHUB_ACTIONS: ${{ env.GITHUB_ACTIONS }}
-      - uses: cliffano/command-docker-action@v2.0.0
+      - uses: cliffano/command-docker-action@v2.1.0
         with:
           # Only the Java, JavaScript, Python and Ruby clients are kept. GENERATORS_ALL is
           # set here because the Makefile is managed by Swaggy C and overwritten on update.
@@ -28,7 +28,7 @@ jobs:
           # TODO: replace /root with studio-user's home when available
           extra_path: '/root/.cargo/bin:/root/.local/bin:/root/go/bin:/opt/poetry-venv/bin:/opt/poetry/bin:/usr/local/go/bin:/usr/local/maven/bin:/usr/local/node/bin:/usr/local/openjdk-jdk/bin'
           env_file: '/tmp/.env'
-      - uses: cliffano/save-changes-action@v2.0.0
+      - uses: cliffano/save-changes-action@v2.1.0
         with:
           github_token: ${{ secrets.SHINEOPENSOURCE_GITHUB_TOKEN }}
           message: 'Generate all API clients'
